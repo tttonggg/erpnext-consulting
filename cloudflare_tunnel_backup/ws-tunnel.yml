@@ -1,0 +1,7 @@
+ingress:
+  - hostname: ws.k56mm.uk
+    service: tcp://localhost:3001
+  - service: http_status:404
+
+tunnel: ws-k56mm
+credentials-file: /root/.cloudflared/ws-k56mm.json

@@ -1,0 +1,9 @@
+tunnel: 5ec4eed1-9559-45b1-8f22-6982f1bf0f75
+credentials-file: /root/.cloudflared/5ec4eed1-9559-45b1-8f22-6982f1bf0f75.json
+
+ingress:
+  - hostname: acc.k56mm.uk
+    service: http://localhost:3000
+  - hostname: accws.k56mm.uk
+    service: tcp://localhost:3001
+  - service: http_status:404

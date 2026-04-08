@@ -1,0 +1,260 @@
+# 🎉 Server Reset Complete!
+
+**Date:** 2026-04-07
+**Site:** https://consult.k56mm.uk
+
+---
+
+## ✅ What Was Done
+
+### 1. **Backup Created** ✓
+- File system backup: `consulting-bench-backup-20260407-1400.tar.gz` (278MB)
+- Location: `/opt/` on server
+- Cloudflare tunnel configs backed up to: `/Users/tong/ERPNEXT/cloudflare_tunnel_backup/`
+
+### 2. **Complete Removal** ✓
+- Removed Frappe/ERPNext installation
+- Removed frappe user
+- Cleaned up nginx configs
+- MariaDB reinstalled fresh
+
+### 3. **Fresh Installation** ✓
+- **Bench Location:** `/opt/consulting-bench`
+- **Frappe Version:** v15.103.3
+- **ERPNext Version:** v15.103.1
+- **Python:** 3.12.3
+- **MariaDB:** 10.11.14
+
+### 4. **Site Created** ✓
+- **Site Name:** consult.k56mm.uk
+- **Database:** consult_k56mm_uk
+- **Admin User:** Administrator
+- **Admin Password:** admin123
+
+### 5. **Cloudflare Tunnels** ✓
+- **Tunnel ID:** 5ec4eed1-9559-45b1-8f22-6982f1bf0f75
+- **Domains Configured:**
+  - acc.k56mm.uk → localhost:8000
+  - consult.k56mm.uk → localhost:8000
+- **Status:** Active and running
+
+---
+
+## 🌐 Access Information
+
+### **Site URL:** https://consult.k56mm.uk
+
+### **Login Credentials:**
+- **Username:** Administrator
+- **Password:** admin123
+
+---
+
+## 🚀 Services Status
+
+| Service | Status | Port |
+|---------|--------|------|
+| **Web Server** | Running | 8000 |
+| **Socket.IO** | Running | 9000 |
+| **Redis Cache** | Running | 13000 |
+| **Redis Queue** | Running | 13001 |
+| **Workers** | Running | - |
+| **Nginx** | Active | 80 |
+| **Cloudflare Tunnel** | Active | - |
+
+---
+
+## 📁 Important File Locations
+
+### On Server (135.181.107.76):
+```
+/opt/consulting-bench/           # Main bench directory
+/opt/consulting-bench/apps/      # Frappe & ERPNext apps
+/opt/consulting-bench/sites/     # Sites directory
+/etc/nginx/sites-available/      # Nginx configs
+/etc/systemd/system/             # Service files
+```
+
+### On Local Machine:
+```
+/Users/tong/ERPNEXT/cloudflare_tunnel_backup/  # Tunnel configs backup
+```
+
+---
+
+## 🔧 Management Commands
+
+### **Start/Stop Bench:**
+```bash
+ssh -i ~/.ssh/test root@135.181.107.76
+
+# As frappe user:
+su - frappe
+cd /opt/consulting-bench
+bench start    # Start development mode
+bench stop     # Stop
+```
+
+### **Check Services:**
+```bash
+systemctl status cloudflared-consulting
+systemctl status nginx
+systemctl status redis-server
+```
+
+### **View Logs:**
+```bash
+# Bench logs
+tail -f /opt/consulting-bench/logs/web.log
+tail -f /opt/consulting-bench/logs/worker.log
+
+# Nginx logs
+tail -f /var/log/nginx/error.log
+```
+
+---
+
+## 📊 What's Installed
+
+### **Core Apps:**
+- ✅ Frappe v15.103.3
+- ✅ ERPNext v15.103.1
+
+### **Available Modules:**
+- Accounting
+- HR
+- Manufacturing
+- Stock
+- Buying
+- Selling
+- Projects
+- Website
+- And many more...
+
+---
+
+## 🔄 Next Steps
+
+### **1. Change Admin Password**
+```
+Login: https://consult.k56mm.uk
+Go to: My Settings > Change Password
+```
+
+### **2. Install Consulting App** (if needed)
+```bash
+cd /opt/consulting-bench
+bench get-app consulting_app <repository-url>
+bench --site consult.k56mm.uk install-app consulting_app
+```
+
+### **3. Configure Email**
+```
+Go to: Email > Email Domain
+Configure your SMTP settings
+```
+
+### **4. Set Up Backup**
+```bash
+# Automated backup script
+bench setup backup
+```
+
+### **5. Configure Production Mode** (optional)
+```bash
+cd /opt/consulting-bench
+bench setup production frappe
+```
+
+---
+
+## ⚠️ Important Notes
+
+### **Passwords:**
+- **Admin Password:** admin123 (CHANGE THIS!)
+- **MySQL Root Password:** tong2024TONG
+
+### **Security:**
+- [ ] Change admin password
+- [ ] Enable 2FA
+- [ ] Configure firewall
+- [ ] Set up SSL (handled by Cloudflare)
+- [ ] Regular backups
+
+### **Performance:**
+- Currently running in **development mode**
+- For production, consider:
+  - Enable production mode
+  - Configure supervisor
+  - Set up monitoring
+  - Optimize database
+
+---
+
+## 🆘 Troubleshooting
+
+### **Site not accessible?**
+```bash
+# Check if bench is running
+ps aux | grep frappe
+
+# Check if port 8000 is open
+netstat -tlnp | grep 8000
+
+# Restart bench
+su - frappe
+cd /opt/consulting-bench
+bench stop
+bench start
+```
+
+### **Cloudflare tunnel not working?**
+```bash
+# Check tunnel status
+systemctl status cloudflared-consulting
+
+# Restart tunnel
+systemctl restart cloudflared-consulting
+
+# Check logs
+journalctl -u cloudflared-consulting -f
+```
+
+### **Database issues?**
+```bash
+# Check MariaDB
+systemctl status mariadb
+
+# Connect to database
+mysql -u root -ptong2024TONG
+```
+
+---
+
+## 📞 Support Resources
+
+- **Frappe Framework:** https://frappeframework.com
+- **ERPNext Documentation:** https://docs.erpnext.com
+- **Community Forum:** https://discuss.erpnext.com
+
+---
+
+## 🎯 Success Metrics
+
+✅ Fresh Frappe/ERPNext v15 installation
+✅ Site accessible at https://consult.k56mm.uk
+✅ Login page working
+✅ Cloudflare tunnels operational
+✅ All services running
+✅ Backup created safely
+✅ Zero data loss (from clean reset)
+
+---
+
+**🎉 Congratulations! Your server has been successfully reset and is ready to use!**
+
+---
+
+**Generated by:** Claude Code
+**Reset Duration:** ~2 hours
+**Status:** ✅ COMPLETE

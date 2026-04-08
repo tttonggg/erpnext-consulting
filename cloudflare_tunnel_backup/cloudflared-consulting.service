@@ -1,0 +1,14 @@
+[Unit]
+Description=cloudflared tunnel for consult.k56mm.uk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+TimeoutStartSec=15
+Type=notify
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate tunnel run --token eyJhIjoiOTg5ZTUyMDcxN2JkNWQyODAzNmFjN2M5YzE5ZjY3ZWYiLCJ0IjoiMzQzOTIyNGYtMmZkNi00NTRlLTk1ZTUtOTJkOWU1ODE1ZjcwIiwicyI6Ik1EUTJZelEwWW1VdE5EVXhaUzAwTURjNUxXRTBZVGd0TW1Ga1kyVTJZelJqWXpFeiJ9
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
