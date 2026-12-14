@@ -1,7 +1,7 @@
 # Critical Issues Fix Report - Consulting App Deployment
 
 **Date:** 2026-04-06  
-**Server:** 135.181.107.76 (consult.k56mm.uk)  
+**Server:** <your-server-ip> (consult.k56mm.uk)  
 **Status:** ✅ CRITICAL ISSUES FIXED
 
 ---
@@ -118,7 +118,7 @@ The site returns **HTTP 530** when accessed via Cloudflare CDN.
 Cloudflare is configured to use **HTTPS** to connect to the origin server, but the server only has **HTTP** available.
 
 ### Impact
-- **Direct server access:** ✅ Works perfectly (http://135.181.107.76)
+- **Direct server access:** ✅ Works perfectly (http://<your-server-ip>)
 - **API access:** ✅ Works perfectly
 - **Cloudflare CDN:** ❌ Returns 530 error
 
@@ -138,7 +138,7 @@ Cloudflare is configured to use **HTTPS** to connect to the origin server, but t
 
 #### Option 3: Temporary Direct Access
 Access the site directly via server IP while fixing Cloudflare:
-- **URL:** http://135.181.107.76
+- **URL:** http://<your-server-ip>
 - **Login:** Administrator / admin123
 
 ---
@@ -148,16 +148,16 @@ Access the site directly via server IP while fixing Cloudflare:
 ### 1. Test Consulting App Access
 ```bash
 # Direct server access (bypasses Cloudflare)
-curl -H 'Host: consult.k56mm.uk' http://135.181.107.76/
+curl -H 'Host: consult.k56mm.uk' http://<your-server-ip>/
 
 # Or access in browser:
-http://135.181.107.76
+http://<your-server-ip>
 ```
 
 ### 2. Test API Functionality
 ```bash
 # Test ping endpoint
-curl -H 'Host: consult.k56mm.uk' http://135.181.107.76/api/method/ping
+curl -H 'Host: consult.k56mm.uk' http://<your-server-ip>/api/method/ping
 
 # Expected response: {"message":"pong"}
 ```
@@ -268,12 +268,12 @@ su - frappe -c 'cd /opt/consulting-bench/apps/frappe && yarn production'
 
 ### Server Connection
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 ```
 
 ### Emergency Access
 If Cloudflare is down, access the site directly:
-- **URL:** http://135.181.107.76
+- **URL:** http://<your-server-ip>
 - **Login:** Administrator / admin123
 
 ### Key Contacts
@@ -291,5 +291,5 @@ Both critical issues have been successfully resolved. The Consulting App is now 
 ---
 
 *Report generated: 2026-04-06*  
-*Server: 135.181.107.76*  
+*Server: <your-server-ip>*  
 *Status: PRODUCTION READY*

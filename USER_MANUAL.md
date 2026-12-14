@@ -39,7 +39,7 @@ Consulting Firm ERP คือระบบบริหารธุรกิจท
 
 1. **Access URL:**
    - **Local:** `http://localhost:8000`
-   - **VPS:** `http://135.181.107.76:8000` (หรือ domain ของคุณ)
+   - **VPS:** `http://<your-server-ip>:8000` (หรือ domain ของคุณ)
 
 2. **Default Credentials:**
    - Username: `Administrator`
@@ -302,7 +302,7 @@ Consulting Firm ERP คือระบบบริหารธุรกิจท
 
 #### 🔐 How to Access
 
-1. **Access URL:** `http://135.181.107.76:8000/client-portal`
+1. **Access URL:** `http://<your-server-ip>:8000/client-portal`
 
 2. **Login:**
    - Username: Email address

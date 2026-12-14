@@ -1,6 +1,6 @@
 # System Reliability Fixes and Monitoring Setup
 
-## VPS: 135.181.107.76 | Domain: consult.k56mm.uk
+## VPS: <your-server-ip> | Domain: consult.k56mm.uk
 
 ---
 
@@ -101,12 +101,12 @@ CPU: Minimal usage - ✅ Healthy
 
 ### Manual Health Check
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 '/usr/local/bin/system_health_check.sh'
+ssh -i ~/.ssh/test root@<your-server-ip> '/usr/local/bin/system_health_check.sh'
 ```
 
 ### View Health Check Logs
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 'tail -50 /var/log/system_health.log'
+ssh -i ~/.ssh/test root@<your-server-ip> 'tail -50 /var/log/system_health.log'
 ```
 
 ---

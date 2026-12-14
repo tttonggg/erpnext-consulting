@@ -1,5 +1,5 @@
 # Cloudflare Tunnel Setup Guide
-## Domain: consult.k56mm.uk → localhost:8001 on VPS 135.181.107.76
+## Domain: consult.k56mm.uk → localhost:8001 on VPS <your-server-ip>
 
 ### Overview
 This setup will create a secure tunnel from Cloudflare's edge network to your VPS, eliminating the need for open ports and providing automatic SSL.
@@ -7,7 +7,7 @@ This setup will create a secure tunnel from Cloudflare's edge network to your VP
 ### Prerequisites
 - Cloudflare account with k56mm.uk domain configured
 - Local machine with cloudflared installed
-- SSH access to VPS: `ssh -i ~/.ssh/test root@135.181.107.76`
+- SSH access to VPS: `ssh -i ~/.ssh/test root@<your-server-ip>`
 
 ### Step 1: Create Tunnel Locally (with Authentication)
 
@@ -40,16 +40,16 @@ cloudflared tunnel route dns consult-k56mm consult.k56mm.uk
 ```bash
 # Copy tunnel credentials
 TUNNEL_UUID="your-tunnel-uuid-here"  # Replace from step 1
-scp ~/.cloudflared/${TUNNEL_UUID}.json root@135.181.107.76:/root/.cloudflared/
+scp ~/.cloudflared/${TUNNEL_UUID}.json root@<your-server-ip>:/root/.cloudflared/
 
 # Copy configuration
-scp /tmp/setup-cloudflare-tunnel-vps.sh root@135.181.107.76:/tmp/
+scp /tmp/setup-cloudflare-tunnel-vps.sh root@<your-server-ip>:/tmp/
 ```
 
 ### Step 4: Run Setup on VPS
 
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 bash /tmp/setup-cloudflare-tunnel-vps.sh
 ```
 
@@ -79,7 +79,7 @@ Cloudflare Edge (SSL termination)
     ↓
 Cloudflare Tunnel (encrypted outbound)
     ↓
-VPS 135.181.107.76:8001 (localhost)
+VPS <your-server-ip>:8001 (localhost)
 ```
 
 ### Benefits

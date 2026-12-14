@@ -66,7 +66,7 @@
 
 ## 📁 Important File Locations
 
-### On Server (135.181.107.76):
+### On Server (<your-server-ip>):
 ```
 /opt/consulting-bench/           # Main bench directory
 /opt/consulting-bench/apps/      # Frappe & ERPNext apps
@@ -86,7 +86,7 @@
 
 ### **Start/Stop Bench:**
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # As frappe user:
 su - frappe

@@ -23,7 +23,7 @@ If Cloudflare fix doesn't work immediately:
 
 ### Direct Server Access:
 ```
-URL: http://135.181.107.76
+URL: http://<your-server-ip>
 Login: Administrator / admin123
 ```
 
@@ -61,7 +61,7 @@ Login: Administrator / admin123
 ### API Testing:
 ```bash
 # Test API is working
-curl -H 'Host: consult.k56mm.uk' http://135.181.107.76/api/method/ping
+curl -H 'Host: consult.k56mm.uk' http://<your-server-ip>/api/method/ping
 
 # Should return: {"message":"pong"}
 ```
@@ -88,7 +88,7 @@ curl -H 'Host: consult.k56mm.uk' http://135.181.107.76/api/method/ping
 
 ### Team Access URL:
 **After Cloudflare fix:** https://consult.k56mm.uk
-**Temporary workaround:** http://135.181.107.76
+**Temporary workaround:** http://<your-server-ip>
 
 ### Default Admin Credentials:
 - **Username:** Administrator
@@ -147,7 +147,7 @@ curl -H 'Host: consult.k56mm.uk' http://135.181.107.76/api/method/ping
 ### Emergency Commands:
 ```bash
 # SSH to server
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Restart services
 systemctl restart frappe-consult frappe-socketio frappe-host-proxy

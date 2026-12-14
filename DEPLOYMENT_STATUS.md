@@ -2,7 +2,7 @@
 
 **Generated:** 2026-04-05
 **Domain:** consult.k56mm.uk
-**VPS IP:** 135.181.107.76
+**VPS IP:** <your-server-ip>
 
 ---
 
@@ -23,7 +23,7 @@
 
 | Component | Status | Details |
 |-----------|--------|---------|
-| SSH Access | WORKING | Key-based auth via `~/.ssh/test` to `root@135.181.107.76` |
+| SSH Access | WORKING | Key-based auth via `~/.ssh/test` to `root@<your-server-ip>` |
 | Bench Directory | PRESENT | `/opt/consulting-bench/` exists with apps |
 | Frappe | INSTALLED | `/opt/consulting-bench/apps/frappe` |
 | ERPNext | INSTALLED | `/opt/consulting-bench/apps/erpnext` |

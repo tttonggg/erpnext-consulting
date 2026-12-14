@@ -14,7 +14,7 @@ bench start
 ### 2️⃣ Deploy to VPS (Production)
 ```bash
 # SSH to VPS
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Follow deployment guide
 # See: /Users/tong/ERPNEXT/DEPLOYMENT_GUIDE.md
@@ -54,7 +54,7 @@ bash /Users/tong/ERPNEXT/PREFLIGHT_CHECK.sh
 
 ## 🔑 Default Credentials
 
-- **URL:** http://localhost:8000 (local) or http://135.181.107.76:8000 (VPS)
+- **URL:** http://localhost:8000 (local) or http://<your-server-ip>:8000 (VPS)
 - **Username:** Administrator
 - **Password:** admin
 

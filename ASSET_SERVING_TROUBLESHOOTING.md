@@ -9,7 +9,7 @@
 - All asset paths point to `/assets/frappe/dist/...` and `/assets/erpnext/dist/...`
 
 **Environment:**
-- VPS: 135.181.107.76
+- VPS: <your-server-ip>
 - Domain: consult.k56mm.uk
 - Bench: /opt/consulting-bench
 - Nginx proxy port 80 → Frappe port 8001
@@ -23,8 +23,8 @@
 
 ```bash
 # Upload and run the diagnostic script on the VPS
-scp -i ~/.ssh/test diagnose_asset_serving.sh root@135.181.107.76:/tmp/
-ssh -i ~/.ssh/test root@135.181.107.76 'bash /tmp/diagnose_asset_serving.sh'
+scp -i ~/.ssh/test diagnose_asset_serving.sh root@<your-server-ip>:/tmp/
+ssh -i ~/.ssh/test root@<your-server-ip> 'bash /tmp/diagnose_asset_serving.sh'
 ```
 
 This will check:
@@ -38,7 +38,7 @@ This will check:
 
 ```bash
 # SSH into the VPS
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Test specific assets
 curl -I http://127.0.0.1:8001/assets/frappe/dist/css/frappe-web.css
@@ -64,7 +64,7 @@ curl -I http://127.0.0.1:8001/assets/erpnext/dist/css/erpnext-web.css
 
 ```bash
 # SSH into VPS
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Navigate to bench
 cd /opt/consulting-bench
@@ -215,10 +215,10 @@ Run the automated fix script:
 
 ```bash
 # Upload fix script to VPS
-scp -i ~/.ssh/test fix_asset_serving.sh root@135.181.107.76:/tmp/
+scp -i ~/.ssh/test fix_asset_serving.sh root@<your-server-ip>:/tmp/
 
 # Run fix script
-ssh -i ~/.ssh/test root@135.181.107.76 'bash /tmp/fix_asset_serving.sh'
+ssh -i ~/.ssh/test root@<your-server-ip> 'bash /tmp/fix_asset_serving.sh'
 ```
 
 This will:
@@ -407,6 +407,6 @@ If issues persist after following this guide:
 3. Verify all services: `systemctl status frappe-consult nginx cloudflared`
 4. Check recent changes: `git log --oneline -10`
 
-**VPS:** 135.181.107.76
+**VPS:** <your-server-ip>
 **Domain:** consult.k56mm.uk
 **Bench:** /opt/consulting-bench

@@ -55,7 +55,7 @@
 ### 3. VPS Deployment Package (100% Complete)
 ✅ **Package:** consulting_app_v1.0.tar.gz (28KB) created
 ✅ **Location:** /Users/tong/consulting_app_v1.0.tar.gz
-✅ **VPS:** Files uploaded to 135.181.107.76
+✅ **VPS:** Files uploaded to <your-server-ip>
 ✅ **Connection:** SSH verified and working
 ✅ **Integrity:** Package verified and tested
 
@@ -124,7 +124,7 @@
 - ✅ Package created (28KB)
 - ✅ Package integrity verified
 - ✅ SSH connection successful
-- ✅ VPS accessible at 135.181.107.76
+- ✅ VPS accessible at <your-server-ip>
 
 **Documentation:**
 - ✅ User Manual exists
@@ -171,8 +171,8 @@
 
 2. **Or Use Automated Script:**
    ```bash
-   # On VPS (135.181.107.76)
-   ssh -i ~/.ssh/test root@135.181.107.76
+   # On VPS (<your-server-ip>)
+   ssh -i ~/.ssh/test root@<your-server-ip>
 
    # Extract and deploy
    cd /root
@@ -181,7 +181,7 @@
    ```
 
 3. **Access Production Desk:**
-   - URL: http://135.181.107.76:8000
+   - URL: http://<your-server-ip>:8000
    - Change default password
    - Configure notifications
    - Add users
@@ -218,7 +218,7 @@ bench restart
 
 **VPS Deployment:**
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 bench --site consulting.test list-apps
 bench --site consulting.test install-app consulting_app
 bench --site consulting.test migrate
@@ -408,7 +408,7 @@ Your **Consulting Firm ERP** is **100% COMPLETE** and **PRODUCTION READY**!
 **Pre-flight Check:** 30/30 PASSED
 
 **Access Locally:** http://localhost:8000
-**Access on VPS:** http://135.181.107.76:8000
+**Access on VPS:** http://<your-server-ip>:8000
 **Default Login:** Administrator / admin
 
 ---

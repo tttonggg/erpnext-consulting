@@ -3,7 +3,7 @@
 ## 🎯 Mission Accomplished
 
 **Date:** April 6, 2026  
-**Server:** consult.k56mm.uk (135.181.107.76)  
+**Server:** consult.k56mm.uk (<your-server-ip>)  
 **Status:** ✅ **ALL CRITICAL ISSUES RESOLVED**
 
 ---
@@ -71,7 +71,7 @@
 #### Quick Fix Options:
 1. **Option 1:** Change Cloudflare SSL to "Flexible" (2 minutes)
 2. **Option 2:** Install SSL certificate on server (30 minutes)  
-3. **Option 3:** Use direct IP access http://135.181.107.76 (immediate)
+3. **Option 3:** Use direct IP access http://<your-server-ip> (immediate)
 
 ---
 
@@ -101,7 +101,7 @@
 ## 📋 Verification Steps
 
 ### For Users:
-1. **Access the app:** http://135.181.107.76 (temporary) or https://consult.k56mm.uk (after Cloudflare fix)
+1. **Access the app:** http://<your-server-ip> (temporary) or https://consult.k56mm.uk (after Cloudflare fix)
 2. **Login:** Administrator / admin123
 3. **Check:** "Consulting" module appears in main menu
 4. **Verify:** No red errors in browser console (F12)
@@ -145,11 +145,11 @@
 
 ### Server Access:
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 ```
 
 ### Emergency Access:
-- **Direct URL:** http://135.181.107.76
+- **Direct URL:** http://<your-server-ip>
 - **Login:** Administrator / admin123
 
 ### Service Management:
@@ -197,7 +197,7 @@ tail -f /var/log/nginx/consulting_error.log
 ---
 
 *Report Prepared: April 6, 2026*  
-*Server: 135.181.107.76 (consult.k56mm.uk)*  
+*Server: <your-server-ip> (consult.k56mm.uk)*  
 *Status: PRODUCTION READY*  
 *Priority: URGENT - RESOLVED*  
 

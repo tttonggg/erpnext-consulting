@@ -17,7 +17,7 @@ After analyzing all deployment options, I've implemented **Option 3: Enhanced Hy
 
 ### ⚠️ VPS Environment: PARTIALLY CONFIGURED
 - **Status:** App installed, configuration issues
-- **Access:** 135.181.107.76:8000
+- **Access:** <your-server-ip>:8000
 - **Issue:** Frappe application workers crashing on startup
 - **Root Cause:** Site configuration complexity
 
@@ -188,7 +188,7 @@ ssh -L 8000:localhost:8000 tong@<your-mac-ip>
 ### Debugging Steps (if you want to fix VPS later):
 ```bash
 # SSH into VPS
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Check detailed logs
 tail -100 /home/501staff/logs/web.error.log
@@ -215,7 +215,7 @@ wget https://raw.githubusercontent.com/frappe/bench/develop/install.py
 python3 install.py --production --user frappe --version-15
 
 # Then upload and install consulting_app
-# scp -i ~/.ssh/test consulting_app_v1.0.tar.gz frappe@135.181.107.76:/home/frappe/
+# scp -i ~/.ssh/test consulting_app_v1.0.tar.gz frappe@<your-server-ip>:/home/frappe/
 ```
 
 ---

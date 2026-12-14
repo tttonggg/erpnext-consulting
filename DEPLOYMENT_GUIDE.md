@@ -2,7 +2,7 @@
 
 ## 📋 VPS Information
 
-**Server:** 135.181.107.76
+**Server:** <your-server-ip>
 **User:** 501 staff
 **Status:** Ready for deployment
 
@@ -30,7 +30,7 @@
 
 ### Step 1: SSH into VPS
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 ```
 
 ### Step 2: Check if User Exists
@@ -99,7 +99,7 @@ bench start
 ### 1. Access Desk
 ```bash
 # Go to
-http://135.181.107.76:8000
+http://<your-server-ip>:8000
 
 # Login
 Administrator / admin
@@ -124,7 +124,7 @@ Administrator / admin
 ### Test Notification System
 ```bash
 # SSH to VPS
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Run test
 cd /home/501staff/frappe-bench
@@ -203,10 +203,10 @@ cd /Users/tong
 tar -czf consulting_app_v1.1.tar.gz frappe-bench/apps/consulting_app
 
 # Upload to VPS
-scp -i ~/.ssh/test consulting_app_v1.1.tar.gz root@135.181.107.76:/root/
+scp -i ~/.ssh/test consulting_app_v1.1.tar.gz root@<your-server-ip>:/root/
 
 # On VPS
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 cd /root
 tar -xzf consulting_app_v1.1.tar.gz
 cp -r frappe-bench/apps/consulting_app /home/501staff/frappe-bench/apps/
@@ -231,7 +231,7 @@ bench restart
 
 ### Access Client Portal
 ```
-http://135.181.107.76:8000/client-portal
+http://<your-server-ip>:8000/client-portal
 ```
 
 ---
@@ -282,7 +282,7 @@ tail -f /home/501staff/frappe-bench/logs/web.error.log
 ## 🎯 SUCCESS CRITERIA
 
 You'll know deployment is successful when:
-- ✅ You can access Desk at http://135.181.107.76:8000
+- ✅ You can access Desk at http://<your-server-ip>:8000
 - ✅ Consulting App appears in Apps list
 - ✅ You can create Travel Log
 - ✅ Notifications are sending
@@ -310,7 +310,7 @@ Your Consulting Firm ERP is now deployed on VPS!
 3. Add users
 4. Start your first project!
 
-**Access URL:** http://135.181.107.76:8000
+**Access URL:** http://<your-server-ip>:8000
 **Default Login:** Administrator / admin
 
 ---

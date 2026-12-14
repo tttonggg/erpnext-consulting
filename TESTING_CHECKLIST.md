@@ -212,7 +212,7 @@ print(f"Total Hours: {ts.total_hours}")  # Should be 2.0
    - Set "Enable Client Portal" = ✅
 2. Create Customer with Portal User
 3. Generate Client Access Code in Project
-4. Access URL: `http://135.181.107.76:8000/client-portal`
+4. Access URL: `http://<your-server-ip>:8000/client-portal`
 5. Login with portal credentials
 
 **Expected Results:**
@@ -388,7 +388,7 @@ print(f"Total Hours: {ts.total_hours}")  # Should be 2.0
 **Steps:**
 1. SSH to VPS:
    ```bash
-   ssh -i ~/.ssh/test root@135.181.107.76
+   ssh -i ~/.ssh/test root@<your-server-ip>
    ```
 
 **Expected Results:**
@@ -474,7 +474,7 @@ bench init frappe-bench --frappe-branch version-15
 ### Test 21: VPS Access Test
 **Steps:**
 1. Open browser
-2. Go to: `http://135.181.107.76:8000`
+2. Go to: `http://<your-server-ip>:8000`
 3. Login: Administrator / admin
 
 **Expected Results:**
@@ -506,7 +506,7 @@ bench init frappe-bench --frappe-branch version-15
 
 ### VPS Deployment
 - [x] Package created (consulting_app_v1.0.tar.gz)
-- [x] Uploaded to VPS (135.181.107.76)
+- [x] Uploaded to VPS (<your-server-ip>)
 - [ ] Frappe Bench installed on VPS
 - [ ] App extracted and installed on VPS
 - [ ] Site created on VPS

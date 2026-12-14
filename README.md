@@ -58,7 +58,7 @@
 
 ### 🚀 Deployment Guide
 **File:** [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
-**When to use:** You're deploying to VPS (135.181.107.76)
+**When to use:** You're deploying to VPS (<your-server-ip>)
 **Contents:**
 - Pre-deployment checklist
 - Step-by-step VPS setup
@@ -100,7 +100,7 @@
 **When to use:** You want automated VPS deployment
 **Usage:**
 ```bash
-# On VPS (135.181.107.76)
+# On VPS (<your-server-ip>)
 bash DEPLOY_VPS.sh
 ```
 
@@ -234,7 +234,7 @@ Use this to ensure you have everything you need:
 ### For Getting Started
 - [ ] Read [QUICKSTART.md](QUICKSTART.md)
 - [ ] Run [PREFLIGHT_CHECK.sh](PREFLIGHT_CHECK.sh)
-- [ ] Access Desk (http://localhost:8000 or http://135.181.107.76:8000)
+- [ ] Access Desk (http://localhost:8000 or http://<your-server-ip>:8000)
 - [ ] Change default password
 
 ### For Using the System
@@ -263,10 +263,10 @@ Use this to ensure you have everything you need:
 - **Site Name:** consulting.test
 
 ### VPS Production
-- **VPS IP:** 135.181.107.76
+- **VPS IP:** <your-server-ip>
 - **SSH Key:** ~/.ssh/test
 - **VPS User:** root / 501staff
-- **Production URL:** http://135.181.107.76:8000
+- **Production URL:** http://<your-server-ip>:8000
 - **Package:** /Users/tong/consulting_app_v1.0.tar.gz
 
 ### System Status

@@ -39,7 +39,7 @@ Cloudflare is trying to connect to your server via **HTTPS**, but your server on
 #### Steps:
 ```bash
 # SSH to server
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Install Certbot
 apt update
@@ -80,7 +80,7 @@ certbot renew --dry-run
 #### Steps:
 1. Access site directly via server IP:
    ```
-   http://135.181.107.76
+   http://<your-server-ip>
    ```
 2. Login with:
    - **Username:** Administrator
@@ -103,7 +103,7 @@ certbot renew --dry-run
 ### Test 1: Check Site Access
 ```bash
 # Test direct access (should work)
-curl -I http://135.181.107.76
+curl -I http://<your-server-ip>
 
 # Expected: HTTP/1.1 200 OK or HTTP/1.1 302 Found
 ```
@@ -130,14 +130,14 @@ curl -I https://consult.k56mm.uk
 ### Required DNS Records:
 | Type | Name | Content | Proxy Status |
 |------|------|---------|--------------|
-| A | consult.k56mm.uk | 135.181.107.76 | Prohibited (Orange Cloud) ☁️ |
+| A | consult.k56mm.uk | <your-server-ip> | Prohibited (Orange Cloud) ☁️ |
 
 ### If DNS Records Are Missing:
 1. Go to Cloudflare Dashboard → DNS → Records
 2. Add A record:
    - **Type:** A
    - **Name:** consult.k56mm.uk (or @)
-   - **IPv4 address:** 135.181.107.76
+   - **IPv4 address:** <your-server-ip>
    - **Proxy status:** Prohibited (Orange cloud) ☁️
    - **TTL:** Auto
 
@@ -238,7 +238,7 @@ Need immediate access?
 ### Check Current Status:
 ```bash
 # SSH to server
-ssh -i ~/.ssh/test root@135.181.107.76
+ssh -i ~/.ssh/test root@<your-server-ip>
 
 # Check services
 systemctl status frappe-consult frappe-socketio frappe-host-proxy
@@ -247,7 +247,7 @@ systemctl status frappe-consult frappe-socketio frappe-host-proxy
 nginx -t && systemctl status nginx
 
 # Check site
-curl -I http://135.181.107.76
+curl -I http://<your-server-ip>
 ```
 
 ### Restart Services:

@@ -40,7 +40,7 @@ This automated testing script performs comprehensive health checks on your Consu
 Results are saved to: `/tmp/consulting_test_results_YYYYMMDD_HHMMSS.log`
 
 ## Requirements
-- SSH access to VPS (135.181.107.76)
+- SSH access to VPS (<your-server-ip>)
 - Valid SSH key: `~/.ssh/test`
 - Internet connectivity
 - curl, bash, ssh installed
@@ -49,9 +49,9 @@ Results are saved to: `/tmp/consulting_test_results_YYYYMMDD_HHMMSS.log`
 
 ### If Tests Fail:
 1. Check the detailed log file for specific errors
-2. Verify VPS connectivity: `ssh -i ~/.ssh/test root@135.181.107.76`
-3. Check service status: `ssh -i ~/.ssh/test root@135.181.107.76 'systemctl status frappe-consult'`
-4. Review logs: `ssh -i ~/.ssh/test root@135.181.107.76 'journalctl -u frappe-consult -n 50'`
+2. Verify VPS connectivity: `ssh -i ~/.ssh/test root@<your-server-ip>`
+3. Check service status: `ssh -i ~/.ssh/test root@<your-server-ip> 'systemctl status frappe-consult'`
+4. Review logs: `ssh -i ~/.ssh/test root@<your-server-ip> 'journalctl -u frappe-consult -n 50'`
 
 ## Automation Integration
 

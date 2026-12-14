@@ -1,6 +1,6 @@
 # Site Reliability Engineering Report
 **Frappe/ERPNext Deployment - consult.k56mm.uk**
-**VPS:** 135.181.107.76
+**VPS:** <your-server-ip>
 **Date:** 2026-04-06
 **Status:** 🟢 OPERATIONAL
 
@@ -86,13 +86,13 @@ Comprehensive system reliability checks were performed on the Frappe/ERPNext dep
 
 #### 1. Direct API Access
 ```bash
-curl -H "Host: consult.k56mm.uk" http://135.181.107.76:8001/api/method/ping
+curl -H "Host: consult.k56mm.uk" http://<your-server-ip>:8001/api/method/ping
 ```
 **Result:** ✅ `{"message":"pong"}` (HTTP 200, <100ms)
 
 #### 2. Nginx Proxy
 ```bash
-curl -H "Host: consult.k56mm.uk" http://135.181.107.76/api/method/ping
+curl -H "Host: consult.k56mm.uk" http://<your-server-ip>/api/method/ping
 ```
 **Result:** ✅ `{"message":"pong"}` (HTTP 200, <150ms)
 
@@ -104,7 +104,7 @@ curl -H "Host: consult.k56mm.uk" https://consult.k56mm.uk/api/method/ping
 
 #### 4. Login Functionality
 ```bash
-curl -H "Host: consult.k56mm.uk" -X POST http://135.181.107.76/api/method/login \
+curl -H "Host: consult.k56mm.uk" -X POST http://<your-server-ip>/api/method/login \
   -d "usr=Administrator&pwd=admin123"
 ```
 **Result:** ✅ `{"message":"Logged In","home_page":"/app/home","full_name":"Administrator"}` (HTTP 200, 1.7s)
@@ -131,12 +131,12 @@ curl -H "Host: consult.k56mm.uk" -X POST http://135.181.107.76/api/method/login 
 
 ### Manual Health Check
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 '/usr/local/bin/system_health_check.sh'
+ssh -i ~/.ssh/test root@<your-server-ip> '/usr/local/bin/system_health_check.sh'
 ```
 
 ### View Monitoring Logs
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 'tail -50 /var/log/system_health.log'
+ssh -i ~/.ssh/test root@<your-server-ip> 'tail -50 /var/log/system_health.log'
 ```
 
 ---
@@ -399,27 +399,27 @@ The Frappe/ERPNext system at **consult.k56mm.uk** is **FULLY OPERATIONAL** follo
 
 **Check Service Status:**
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 'systemctl status frappe-consult.service'
+ssh -i ~/.ssh/test root@<your-server-ip> 'systemctl status frappe-consult.service'
 ```
 
 **Run Health Check:**
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 '/usr/local/bin/system_health_check.sh'
+ssh -i ~/.ssh/test root@<your-server-ip> '/usr/local/bin/system_health_check.sh'
 ```
 
 **View Logs:**
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 'tail -50 /opt/consulting-bench/sites/consult.k56mm.uk/logs/frappe.log'
+ssh -i ~/.ssh/test root@<your-server-ip> 'tail -50 /opt/consulting-bench/sites/consult.k56mm.uk/logs/frappe.log'
 ```
 
 **Test API:**
 ```bash
-curl -H "Host: consult.k56mm.uk" http://135.181.107.76/api/method/ping
+curl -H "Host: consult.k56mm.uk" http://<your-server-ip>/api/method/ping
 ```
 
 **Restart Services:**
 ```bash
-ssh -i ~/.ssh/test root@135.181.107.76 'systemctl restart frappe-consult mariadb redis-server'
+ssh -i ~/.ssh/test root@<your-server-ip> 'systemctl restart frappe-consult mariadb redis-server'
 ```
 
 ### Contact Information

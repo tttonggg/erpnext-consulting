@@ -1,5 +1,5 @@
 # Frappe/ERPNext System Health Report
-**VPS:** 135.181.107.76
+**VPS:** <your-server-ip>
 **Domain:** consult.k56mm.uk
 **Date:** 2026-04-06 07:42 UTC
 **Status:** 🟢 OPERATIONAL
@@ -112,7 +112,7 @@ A comprehensive health check script has been installed at:
 
 **Usage:**
 ```bash
-ssh root@135.181.107.76 '/usr/local/bin/system_health_check.sh'
+ssh root@<your-server-ip> '/usr/local/bin/system_health_check.sh'
 ```
 
 **Recommended cron job:**
